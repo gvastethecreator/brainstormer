@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Brainstormer is an agent skill for feature discovery. Try two working ideas for a poster editor and decide which ones to keep.">
+  <title>Brainstormer · Try a feature before you build it</title>
+  <link rel="icon" href="spark.svg">
+  <link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#round">Skip to the prototypes</a>
+  <header class="mast limit">
+    <a href="#top" class="wordmark"><img width="49" height="49" src="spark.svg" alt="">brainstormer</a>
+    <nav aria-label="Main">
+      <a href="#session">How it works</a>
+      <a class="install-link" href="#install">Get the skill <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="worktop limit" aria-labelledby="headline">
+      <div class="pitch">
+        <p class="label kicker">Agent skill &nbsp;/&nbsp; Feature discovery</p>
+        <h1 id="headline">What if<br> we <br class="narrow">tried<br> <span class="cutout">both?<svg aria-hidden="true" viewBox="0 0 130 100"><path d="M9 70Q47 27 65 7M34 86L119 48M43 97L95 94"/></svg></span></h1>
+        <p>Brainstormer reads your project and turns feature ideas into little prototypes you can try before you build anything.</p>
+      </div>
+      <div class="desk" id="round">
+        <div class="brief">
+          <span class="tape" aria-hidden="true"></span>
+          <p class="label">Sample brief &nbsp; / &nbsp; Poster editor</p>
+          <h2>Can one print go two ways?</h2>
+        </div>
+        <svg class="arrows" aria-hidden="true" viewBox="0 0 600 90" preserveAspectRatio="none">
+          <path d="M300 2C300 61 120 -25 116 77m-16 -19 15 22 20-18M304 6C335 61 460 -24 480 73m10 -26-9 31-24-16"/>
+        </svg>
+        <div class="proposals">
+          <button class="print a" type="button" data-open="fold" aria-haspopup="dialog">
+            <span class="tag label">I001 &nbsp; / &nbsp; Mirror press</span>
+            <canvas width="600" height="600" aria-hidden="true" id="mirror"></canvas>
+            <span class="caption">Fold it. <span aria-hidden="true">↗</span></span>
+            <span class="stamp" id="fold-state" hidden></span>
+          </button>
+          <button class="print b" type="button" data-open="tear" aria-haspopup="dialog">
+            <span class="tag label">I002 &nbsp; / &nbsp; Strip shift</span>
+            <canvas width="600" height="600" aria-hidden="true" id="strips"></canvas>
+            <span class="caption">Tear it. <span aria-hidden="true">↗</span></span>
+            <span class="stamp" id="tear-state" hidden></span>
+          </button>
+        </div>
+        <div class="hint">
+          <svg aria-hidden="true" viewBox="0 0 94 57"><path d="M90 47C43 67 15 34 19 6M5 23 19 4 35 28"/></svg>
+          <span>Pick a print to play</span>
+        </div>
+      </div>
+      <noscript>Switch on JavaScript to try the effects and record your picks.</noscript>
+    </section>
+    <section class="decisions limit" aria-label="Your sample session">
+      <h2><svg class="clip" aria-hidden="true" viewBox="0 0 32 40"><path d="M24 13 12 29C7 36 1 30 6 23L18 7C25-2 36 5 29 15L15 34C7 44-6 32 3 21L15 5"/></svg>Round notes</h2>
+      <p id="summary" aria-live="polite">Both ideas are open. Keep one, both, or neither.</p>
+      <button type="button" id="notes" class="link-button" aria-haspopup="dialog">Review picks <span aria-hidden="true">↗</span></button>
+    </section>
+    <section id="session" class="limit method" aria-labelledby="how">
+      <div>
+        <p class="label">From the sample to your repo</p>
+        <h2 id="how">A round with<br>your agent.</h2>
+        <p>Start with a question about your product. Your agent checks what it already does, including ideas you explored last time.</p>
+        <p>Each new direction gets a short idea record and a standalone HTML prototype. Try it, ask for a variation, or set it aside. You can resume the session later.</p>
+        <p class="aside">Saving a favorite leaves your code alone.</p>
+      </div>
+      <div class="notepaper">
+        <div class="hole-row" aria-hidden="true"></div>
+        <h3>Give this to your agent</h3>
+        <p id="prompt">Use brainstormer to explore new effects for this editor. Check the effects we already have. Give me distinct ideas I can try in separate HTML prototypes. Tell me what each one simulates. Leave the product code untouched.</p>
+        <button type="button" data-copy="prompt">Copy prompt</button>
+      </div>
+    </section>
+    <section class="install" id="install">
+      <div class="limit">
+        <div>
+          <h2>Bring Brainstormer along.</h2>
+          <p>Install the full skill, then start a session with your agent.</p>
+        </div>
+        <div class="command">
+          <code id="cmd">npx skills add gvastethecreator/brainstormer</code>
+          <button type="button" data-copy="cmd">Copy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="limit">
+    <span>Brainstormer &nbsp; / &nbsp; MIT</span>
+    <a href="https://github.com/gvastethecreator/brainstormer">Source on GitHub ↗</a>
+  </footer>
+  <div role="status" id="copied"></div>
+  <dialog id="press" aria-labelledby="idea">
+    <form method="dialog"><button class="close" aria-label="Close prototype">×</button></form>
+    <div class="lab">
+      <div class="easel">
+        <canvas id="proof" width="900" height="900" role="img" aria-label="A poster of a watchful eye, stars and a jagged horizon"></canvas>
+        <button class="compare" type="button" aria-pressed="false">Show original</button>
+      </div>
+      <div class="settings">
+        <div class="choose" role="group" aria-label="Try another effect">
+          <button type="button" data-switch="fold">Fold it</button>
+          <button type="button" data-switch="tear">Tear it</button>
+        </div>
+        <h2 id="idea"></h2>
+        <p id="use"></p>
+        <label for="amount"><span id="amount-label"></span><output for="amount" id="value"></output></label>
+        <input type="range" id="amount">
+        <label for="offset"><span id="offset-label"></span><output for="offset" id="shift"></output></label>
+        <input type="range" id="offset">
+        <p class="small">A local prototype with one print. Your picks last until you reload.</p>
+        <div class="votes" role="group" aria-label="Decision">
+          <button type="button" data-vote="Kept">Keep</button>
+          <button type="button" data-vote="Discarded">Discard</button>
+          <button type="button" data-vote="Open">Leave open</button>
+        </div>
+        <p id="vote-status" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="picks" aria-labelledby="notes-title">
+    <form method="dialog"><button class="close" aria-label="Close notes">×</button></form>
+    <h2 id="notes-title">Round notes</h2>
+    <p>Reopen a print to change your mind.</p>
+    <button type="button" class="entry" data-open="fold">I001 &nbsp; Mirror press <span>Open ↗</span></button>
+    <button type="button" class="entry" data-open="tear">I002 &nbsp; Strip shift <span>Open ↗</span></button>
+    <h3>Continue with your agent</h3>
+    <p id="follow-up"></p>
+    <button class="copy-follow" type="button" data-copy="follow-up">Copy brief</button>
+    <span role="status" id="note-copied"></span>
+    <p class="small">This is a fictional editor. Copy the brief before you reload to keep your decisions.</p>
+  </dialog>
+</body>
+</html>
