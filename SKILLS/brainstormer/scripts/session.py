@@ -368,6 +368,8 @@ def validate(root: str | Path, sid: str) -> list[str]:
     for item in ideas:
         iid = item["id"]
         check_idea({key: item[key] for key in FIELDS}, previous)
+        if not safe(base, sid, "ideas", iid, "brief.md").is_file():
+            raise SessionError(f"Missing file: ideas/{iid}/brief.md")
         expected = None if item["prototype"]["mode"] == "omitted" else f"ideas/{iid}/prototype.html"
         if item.get("prototype_path") != expected:
             raise SessionError(f"Inconsistent prototype path: {iid}")

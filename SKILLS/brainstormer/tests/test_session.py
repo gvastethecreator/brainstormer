@@ -175,6 +175,13 @@ class SessionTests(unittest.TestCase):
         snapshots = {p: p.read_bytes() for p in self.folder.rglob('*') if p.is_file()}
         session.validate(self.root, self.sid)
         self.assertEqual(snapshots, {p: p.read_bytes() for p in self.folder.rglob('*') if p.is_file()})
+        brief = self.folder / 'ideas' / 'I001' / 'brief.md'
+        brief.unlink()
+        with self.assertRaisesRegex(session.SessionError, r'ideas/I001/brief\.md'):
+            session.validate(self.root, self.sid)
+        self.assertFalse(brief.exists())
+        session.render(self.root, self.sid)
+        session.validate(self.root, self.sid)
         item = self.idea()
         item['prototype_path'] = '../source.ts'
         (self.folder / 'ideas' / 'I001' / 'idea.json').write_text(json.dumps(item))
